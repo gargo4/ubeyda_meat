@@ -189,3 +189,11 @@ html{scroll-padding-top:70px}
 
 .cc{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;justify-content:flex-end}
 .clist a.wa{color:var(--muted);font-weight:500;font-size:14px}
+
+.hero{background:linear-gradient(120deg,#034a17 0%,#0b7a35 38%,#015c24 62%,#0f8f3f 100%);background-size:240% 240%;animation:flow 14s ease-in-out infinite alternate;border-bottom:1px solid rgba(255,255,255,.08)}
+@keyframes flow{from{background-position:0% 40%}to{background-position:100% 60%}}
+@media(prefers-reduced-motion:reduce){.hero{animation:none}}
+.hero-in{max-width:1100px;margin:0 auto;padding:26px 16px 24px}
+.hero h1{margin:0 0 8px;font-size:clamp(24px,6vw,36px);line-height:1.15;letter-spacing:-.01em;color:#fff}
+.hero p{margin:0 0 16px;max-width:62ch;color:rgba(255,255,255,.88);font-size:15.5px;line-height:1.55}
+.hero .about-go{background:#fff;color:#015c24;border-color:#fff}
