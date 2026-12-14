@@ -205,3 +205,8 @@ html{scroll-padding-top:70px}
 .tile img{transition:opacity .4s ease}
 @media(prefers-reduced-motion:reduce){#panel.swap{animation:none}.fadeimg .pic img{transition:none}}
 html,body,button,a{touch-action:manipulation}
+
+/* вырез/«остров» iPhone: шапка уходит под статус-бар фоном, а содержимое ниже него.
+   На Android отступ = 0, полоска остаётся в самом верху */
+.top{padding-top:env(safe-area-inset-top,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+html{scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
