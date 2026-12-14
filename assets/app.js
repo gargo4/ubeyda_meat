@@ -186,8 +186,8 @@
     if (a === 'rm') { var el = b.closest('[data-row]'); if (el) { el.classList.add('out'); setTimeout(function () { setQty(id, 0); }, 180); } else setQty(id, 0); }
     else bump(id, a === 'inc' ? 1 : -1);
   }
-  $('cartList').addEventListener('click', cartClick);
-  $('barThumbs').addEventListener('click', cartClick);
+  if ($('cartList')) $('cartList').addEventListener('click', cartClick);
+  if ($('barThumbs')) $('barThumbs').addEventListener('click', cartClick);
 
   // ---- форма ----
   $('get').addEventListener('click', function (e) {
@@ -226,20 +226,23 @@
 
   function update() {
     var m = message(), ok = m.items.length > 0;
+    if (!$('cartList')) { $('order').hidden = !ok; } else {
     $('cartEmpty').hidden = ok;
-    $('orderForm').hidden = !ok;
-    var mc = $('menuCart'); mc.hidden = !ok; mc.textContent = m.items.length;
-    var pic = function (p) { return p.img ? '<img src="' + esc(p.img) + '" alt="" loading="lazy">' : '<span class="noimg"></span>'; };
-    $('cartList').innerHTML = m.items.map(function (p) {
-      return '<li data-row="' + esc(p.id) + '"><div class="ci">' + pic(p) + '</div>' +
-        '<div class="cn"><b>' + esc(p.name) + '</b><small>' + (p.price > 0 ? fmt(p.price) + ' / ' + esc(p.unit) : 'Цена по запросу') + '</small>' +
-        '<div class="cs"><button type="button" data-c="dec" data-id="' + esc(p.id) + '" aria-label="Меньше">−</button><span>' + num(qty[p.id]) + ' ' + esc(p.unit) + '</span><button type="button" data-c="inc" data-id="' + esc(p.id) + '" aria-label="Больше">+</button></div></div>' +
-        '<div class="cr"><button type="button" class="x" data-c="rm" data-id="' + esc(p.id) + '" aria-label="Убрать ' + esc(p.name) + '">×</button><span>' + (p.price > 0 ? fmt(lineSum(p)) : '') + '</span></div></li>';
-    }).join('');
-    $('barThumbs').innerHTML = m.items.map(function (p) {
-      return '<div class="bt" data-row="' + esc(p.id) + '" title="' + esc(p.name) + '">' + pic(p) +
-        '<button type="button" class="x" data-c="rm" data-id="' + esc(p.id) + '" aria-label="Убрать ' + esc(p.name) + '">×</button></div>';
-    }).join('');
+      $('orderForm').hidden = !ok;
+      var mc = $('menuCart'); mc.hidden = !ok; mc.textContent = m.items.length;
+      var tc = $('tabCart'); if (tc) { tc.hidden = !ok; tc.textContent = m.items.length; tc.classList.remove('bump'); void tc.offsetWidth; tc.classList.add('bump'); }
+      var pic = function (p) { return p.img ? '<img src="' + esc(p.img) + '" alt="" loading="lazy">' : '<span class="noimg"></span>'; };
+      $('cartList').innerHTML = m.items.map(function (p) {
+        return '<li data-row="' + esc(p.id) + '"><div class="ci">' + pic(p) + '</div>' +
+          '<div class="cn"><b>' + esc(p.name) + '</b><small>' + (p.price > 0 ? fmt(p.price) + ' / ' + esc(p.unit) : 'Цена по запросу') + '</small>' +
+          '<div class="cs"><button type="button" data-c="dec" data-id="' + esc(p.id) + '" aria-label="Меньше">−</button><span>' + num(qty[p.id]) + ' ' + esc(p.unit) + '</span><button type="button" data-c="inc" data-id="' + esc(p.id) + '" aria-label="Больше">+</button></div></div>' +
+          '<div class="cr"><button type="button" class="x" data-c="rm" data-id="' + esc(p.id) + '" aria-label="Убрать ' + esc(p.name) + '">×</button><span>' + (p.price > 0 ? fmt(lineSum(p)) : '') + '</span></div></li>';
+      }).join('');
+      $('barThumbs').innerHTML = m.items.map(function (p) {
+        return '<div class="bt" data-row="' + esc(p.id) + '" title="' + esc(p.name) + '">' + pic(p) +
+          '<button type="button" class="x" data-c="rm" data-id="' + esc(p.id) + '" aria-label="Убрать ' + esc(p.name) + '">×</button></div>';
+      }).join('');
+    }
     $('lines').innerHTML = m.items.map(function (p) {
       return '<li><span>' + esc(p.name) + ' · ' + num(qty[p.id]) + ' ' + esc(p.unit) + '</span><span>' + (p.price > 0 ? fmt(lineSum(p)) : 'по запросу') + '</span></li>';
     }).join('');
