@@ -14,6 +14,7 @@
   document.title = (SHOP.name || 'Магазин') + ' — заказ';
   $('shopTag').textContent = SHOP.tagline || '';
   if (SHOP.phone) { var t = $('shopTel'); t.textContent = SHOP.phone; t.href = 'tel:' + SHOP.phone.replace(/[^+\d]/g, ''); t.hidden = false; }
+  if (SHOP.about) $('aboutText').textContent = SHOP.about; else $('about').hidden = true;
   if (SHOP.delivery === false) { $('getField').hidden = true; }
 
   // ---- сохранённая корзина (только в этом браузере) ----

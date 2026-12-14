@@ -136,3 +136,10 @@ button{cursor:pointer}
 .cb h3{min-height:2.4em;display:flex;align-items:flex-start}
 .row{margin-top:auto;padding-top:8px}
 @media(max-width:520px){.cb h3{min-height:2.4em}}
+
+.about{margin:4px 0 20px;padding:18px 16px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.about h2{margin:0 0 8px;font-size:20px;letter-spacing:-.01em}
+.about p{margin:0 0 14px;color:rgba(242,242,237,.82);font-size:15px;line-height:1.55;max-width:70ch}
+.about-go{display:inline-block;padding:10px 16px;border-radius:10px;background:var(--btn);border:1px solid var(--green-deep);color:#fff;text-decoration:none;font-weight:600;font-size:14.5px}
+.about[hidden]{display:none}
+.tools{scroll-margin-top:12px}

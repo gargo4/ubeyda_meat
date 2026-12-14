@@ -27,7 +27,13 @@
 </header>
 
 <main class="wrap">
-  <div class="tools">
+  <section class="about" id="about" aria-labelledby="aboutTitle">
+    <h2 id="aboutTitle">О нас</h2>
+    <p id="aboutText"></p>
+    <a class="about-go" href="#catalog">Перейти в каталог</a>
+  </section>
+
+  <div class="tools" id="catalog">
     <input type="search" id="q" placeholder="Найти товар" aria-label="Поиск по товарам" autocomplete="off">
   </div>
   <nav class="tabs" id="tabs" aria-label="Разделы"></nav>
