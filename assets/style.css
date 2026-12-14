@@ -170,9 +170,9 @@ html{scroll-padding-top:70px}
 .sec-title{margin:26px 0 12px;font-size:24px;letter-spacing:-.02em}
 .tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 6px}
 @media(min-width:720px){.tiles{grid-template-columns:repeat(3,1fr)}}
-.tile{position:relative;overflow:hidden;min-height:110px;padding:14px;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;border-radius:14px;border:1px solid var(--line2);background:linear-gradient(180deg,#0c5a26,#073d19);color:#fff}
-.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
-.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.65))}
+.tile{position:relative;overflow:hidden;min-height:110px;padding:14px;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;border-radius:14px;border:1px solid var(--line2);background:#1d1d1b;color:#fff}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.72))}
 .tile>span{position:relative;z-index:1}
 .tile-t{font-weight:600;font-size:16px;line-height:1.2}
 .tile-n{font-size:12.5px;color:rgba(255,255,255,.75)}
@@ -197,3 +197,10 @@ html{scroll-padding-top:70px}
 .hero h1{margin:0 0 8px;font-size:clamp(24px,6vw,36px);line-height:1.15;letter-spacing:-.01em;color:#fff}
 .hero p{margin:0 0 16px;max-width:62ch;color:rgba(255,255,255,.88);font-size:15.5px;line-height:1.55}
 .hero .about-go{background:#fff;color:#015c24;border-color:#fff}
+
+#panel.swap{animation:swapin .32s cubic-bezier(.22,.7,.2,1) both}
+@keyframes swapin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.fadeimg .pic img{opacity:0;transition:opacity .4s ease}
+.fadeimg .pic img.ld{opacity:1}
+.tile img{transition:opacity .4s ease}
+@media(prefers-reduced-motion:reduce){#panel.swap{animation:none}.fadeimg .pic img{transition:none}}

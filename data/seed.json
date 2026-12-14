@@ -1,0 +1,92 @@
+{
+ "products": [
+  {
+   "id": "p-egg",
+   "name": "Яйца домашние",
+   "category": "Молочная продукция",
+   "sub": "Другое",
+   "price": 0,
+   "unit": "шт",
+   "desc": "",
+   "img": "https://ubeydamet33.vercel.app/photos/yaitsa.jpg",
+   "inStock": true
+  },
+  {
+   "id": "p-kor",
+   "name": "Подарочная корзина",
+   "category": "Наборы",
+   "sub": "Подарочные",
+   "price": 0,
+   "unit": "шт",
+   "desc": "Сушёное мясо, колбаса, овощи и заготовки",
+   "img": "https://ubeydamet33.vercel.app/photos/korzina.jpg",
+   "inStock": true
+  },
+  {
+   "id": "p-syr",
+   "name": "Сыр домашний в рассоле",
+   "category": "Молочная продукция",
+   "sub": "Сыры",
+   "price": 0,
+   "unit": "кг",
+   "desc": "",
+   "img": "https://ubeydamet33.vercel.app/photos/syr-rassol.jpg",
+   "inStock": true
+  },
+  {
+   "id": "p-mtmin",
+   "name": "Масло тминное эфиопское",
+   "category": "Специи",
+   "sub": "Масла",
+   "price": 0,
+   "unit": "шт",
+   "desc": "Холодного отжима, «Абу Дауд»",
+   "img": "https://ubeydamet33.vercel.app/photos/maslo-tmin.jpg",
+   "inStock": true
+  },
+  {
+   "id": "p-mtykv",
+   "name": "Масло тыквенное",
+   "category": "Специи",
+   "sub": "Масла",
+   "price": 0,
+   "unit": "шт",
+   "desc": "Холодного отжима, «Абу Дауд»",
+   "img": "https://ubeydamet33.vercel.app/photos/maslo-tykva.jpg",
+   "inStock": true
+  },
+  {
+   "id": "p-sush3",
+   "name": "Мясо сушёное, цельные куски",
+   "category": "Мясная продукция",
+   "sub": "Сушёное мясо",
+   "price": 0,
+   "unit": "кг",
+   "desc": "",
+   "img": "https://ubeydamet33.vercel.app/photos/sushenoe-kuski.jpg",
+   "inStock": true
+  },
+  {
+   "id": "p-kolb2",
+   "name": "Колбаса тонкая",
+   "category": "Мясная продукция",
+   "sub": "Колбасы",
+   "price": 0,
+   "unit": "кг",
+   "desc": "",
+   "img": "https://ubeydamet33.vercel.app/photos/kolbasa-tonkaya.jpg",
+   "inStock": true
+  },
+  {
+   "id": "p-kolb3",
+   "name": "Колбаса кольцом",
+   "category": "Мясная продукция",
+   "sub": "Колбасы",
+   "price": 0,
+   "unit": "кг",
+   "desc": "",
+   "img": "https://ubeydamet33.vercel.app/photos/kolbasa-koltso.jpg",
+   "inStock": true
+  }
+ ]
+}

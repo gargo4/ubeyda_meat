@@ -149,6 +149,13 @@
     if (!products.length) { $('panel').innerHTML = '<p class="note">Товары скоро появятся.</p>'; return; }
     if (!list.length) { $('panel').innerHTML = '<p class="note">Ничего не нашлось. Попробуйте другое слово.</p>'; return; }
     $('panel').innerHTML = list.map(cardHtml).join('');
+    var pn = $('panel');
+    pn.classList.add('fadeimg');
+    pn.querySelectorAll('.pic img').forEach(function (im) {
+      var ok = function () { im.classList.add('ld'); };
+      if (im.complete) ok(); else { im.addEventListener('load', ok); im.addEventListener('error', ok); }
+    });
+    pn.classList.remove('swap'); void pn.offsetWidth; pn.classList.add('swap');
   }
 
   $('panel').addEventListener('click', function (e) {

@@ -1,8 +1,9 @@
-const { send, loadProducts } = require('./_lib');
+const { send, loadProducts, seedOnce } = require('./_lib');
 
 module.exports = async function (req, res) {
   if (req.method !== 'GET') return send(res, 405, { error: 'method' });
   try {
+    await seedOnce();
     const products = await loadProducts();
     res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=10, stale-while-revalidate=30');
     res.statusCode = 200;

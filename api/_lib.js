@@ -99,4 +99,30 @@ function cleanProduct(p) {
 
 function isBlobUrl(u) { return /blob\.vercel-storage\.com|^http:\/\/localhost[:/]/.test(u || ''); }
 
-module.exports = { send, readBody, readJson, passwordOk, makeToken, isAdmin, loadProducts, saveProducts, cleanProduct, isBlobUrl, put, del };
+// Разовая загрузка новых товаров из data/seed.json. Уже добавленные (и удалённые владельцем) не возвращаются.
+let seedDone = false;
+async function readBlobJson(key) {
+  const { blobs } = await list({ prefix: key, limit: 5 });
+  const b = blobs.find(function (x) { return x.pathname === key; });
+  if (!b) return null;
+  const r = await fetch(b.url + '?t=' + Date.now(), { cache: 'no-store' });
+  return r.ok ? r.json() : null;
+}
+async function seedOnce() {
+  if (seedDone) return;
+  seedDone = true;
+  try {
+    const seed = require('../data/seed.json').products || [];
+    const rec = (await readBlobJson('data/seeded.json')) || { ids: [] };
+    const fresh = seed.filter(function (p) { return rec.ids.indexOf(p.id) < 0; });
+    if (!fresh.length) return;
+    const cur = await loadProducts();
+    const have = {};
+    cur.forEach(function (p) { have[p.id] = 1; });
+    const add = fresh.map(cleanProduct).filter(function (p) { return p && !have[p.id]; });
+    if (add.length) await saveProducts(cur.concat(add));
+    await put('data/seeded.json', JSON.stringify({ ids: rec.ids.concat(fresh.map(function (p) { return p.id; })) }), { access: 'public', contentType: 'application/json', addRandomSuffix: false, allowOverwrite: true, cacheControlMaxAge: 60 });
+  } catch (e) { seedDone = false; }
+}
+
+module.exports = { seedOnce, send, readBody, readJson, passwordOk, makeToken, isAdmin, loadProducts, saveProducts, cleanProduct, isBlobUrl, put, del };
