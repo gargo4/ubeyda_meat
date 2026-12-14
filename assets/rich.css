@@ -26,30 +26,6 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
 .menu a:hover::after{transform:scaleX(1)}
 .top-wa{background:linear-gradient(180deg,#fff,#e7efe9);box-shadow:inset 0 -1px 0 rgba(0,0,0,.12),0 2px 8px rgba(0,0,0,.25)}
 
-/* главный блок */
-.hero{overflow:hidden;background:
-  radial-gradient(55% 90% at 88% 10%,rgba(120,230,160,.28),transparent 60%),
-  radial-gradient(45% 70% at 8% 110%,rgba(217,178,95,.18),transparent 60%),
-  linear-gradient(120deg,#033d13 0%,#0b7a35 40%,#015c24 65%,#0f8f3f 100%);
-  background-size:100% 100%,100% 100%,240% 240%;border-bottom:0}
-@keyframes flow{from{background-position:0 0,0 0,0% 40%}to{background-position:0 0,0 0,100% 60%}}
-.hero::before{content:"";position:absolute;inset:-40% -20%;pointer-events:none;
-  background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.10) 50%,transparent 58%);animation:sheen 7s ease-in-out infinite}
-@keyframes sheen{0%,55%{transform:translateX(-60%)}100%{transform:translateX(60%)}}
-.hero-mnt{position:absolute;right:0;bottom:14px;width:min(620px,95%);height:auto;pointer-events:none;opacity:.16}
-.hero-in{position:relative;z-index:2;padding:34px 16px 46px}
-.hero h1{font-size:clamp(30px,7.4vw,50px);font-weight:700;letter-spacing:-.025em;line-height:1.05;text-shadow:0 2px 18px rgba(0,0,0,.25);
-  background:linear-gradient(180deg,#fff 30%,#d7f5e1);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{font-size:15.5px;max-width:56ch}
-.hero-acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.hero .about-go{position:relative;overflow:hidden;padding:13px 22px;border-radius:12px;font-size:15.5px;background:linear-gradient(180deg,#fff,#e9f3ec);color:#035c22;border:0;box-shadow:inset 0 -2px 0 rgba(0,0,0,.08),0 6px 18px rgba(0,0,0,.25)}
-.hero .about-go::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.9),transparent);animation:btnsheen 4.5s ease-in-out 1.2s infinite}
-@keyframes btnsheen{0%,70%{left:-60%}100%{left:130%}}
-.hero-chips{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.hero-chips li{padding:7px 12px;border-radius:99px;font-size:13px;color:#fff;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.15);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.hero-chips li::before{content:"";display:inline-block;width:6px;height:6px;margin-right:7px;vertical-align:middle;transform:rotate(45deg) translateY(-1px);background:var(--gold)}
-.orn{position:absolute;left:0;right:0;bottom:0;height:14px;background:var(--orn) repeat-x center/32px 14px,rgba(0,0,0,.22);z-index:2}
-
 /* заголовки разделов с орнаментом */
 .sec-title,.block h2{display:flex;align-items:center;gap:14px}
 .sec-title::after,.block h2::after{content:"";flex:1;height:14px;opacity:.35;background:var(--orn) repeat-x left center/32px 14px;
@@ -110,4 +86,12 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
   -webkit-mask:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent);mask:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent)}
 .credit-name{background:linear-gradient(90deg,#cfd3cc,#fff,#cfd3cc);-webkit-background-clip:text;background-clip:text;color:transparent}
 
-@media(prefers-reduced-motion:reduce){.hero::before,.hero .about-go::after{animation:none;display:none}.tile::before,.pic::after{display:none}}
+@media(prefers-reduced-motion:reduce){.tile::before,.pic::after{display:none}}
+
+/* шапка: старый вид + перелив + бегущий блик */
+.hero{overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-40% -20%;pointer-events:none;z-index:1;
+  background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.16) 50%,transparent 58%);animation:sheen 6s ease-in-out infinite}
+@keyframes sheen{0%,50%{transform:translateX(-70%)}100%{transform:translateX(70%)}}
+.hero-in{position:relative;z-index:2}
+@media(prefers-reduced-motion:reduce){.hero::before{display:none}}
