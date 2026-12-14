@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Админка — товары</title>
+<meta name="theme-color" content="#161615">
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/admin.css">
+</head>
+<body class="adm">
+<main class="wrap">
+
+  <section id="gate" class="gate">
+    <h1>Вход для владельца</h1>
+    <p>Введите пароль, чтобы добавлять и менять товары.</p>
+    <div class="field"><input type="password" id="pw" placeholder="Пароль" autocomplete="current-password"></div>
+    <div class="err" id="gateErr" hidden></div>
+    <button type="button" class="send" id="pwGo">Войти</button>
+  </section>
+
+  <section id="app" hidden>
+    <div class="top">
+      <h1>Товары</h1>
+      <div class="top-btns">
+        <a class="ghost" href="/" target="_blank" rel="noopener">Открыть сайт</a>
+        <button type="button" class="ghost" id="logout">Выйти</button>
+      </div>
+    </div>
+    <button type="button" class="send" id="addBtn">+ Добавить товар</button>
+    <div id="list" class="alist"></div>
+  </section>
+
+  <div class="sheet" id="sheet" hidden>
+    <div class="sheet-in" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <h2 id="sheetTitle">Новый товар</h2>
+
+      <div class="field">
+        <span class="label">Фото</span>
+        <div class="photo">
+          <div class="pic" id="prev">Нет фото</div>
+          <label class="ghost file">Выбрать фото<input type="file" id="file" accept="image/*" hidden></label>
+        </div>
+      </div>
+
+      <div class="field"><label class="label" for="fName">Название</label>
+        <input type="text" id="fName" maxlength="80" placeholder="Например: Мясо Iубэйда"></div>
+
+      <div class="two">
+        <div class="field"><label class="label" for="fCat">Раздел</label>
+          <select id="fCat"></select></div>
+        <div class="field"><label class="label" for="fSub">Подраздел</label>
+          <select id="fSub"></select></div>
+      </div>
+
+      <div class="two">
+        <div class="field"><label class="label" for="fPrice">Цена, ₽</label>
+          <input type="number" id="fPrice" inputmode="decimal" min="0" step="any" placeholder="850"></div>
+        <div class="field"><label class="label" for="fUnit">За что цена</label>
+          <select id="fUnit"><option>кг</option><option>шт</option><option>банка</option><option>л</option><option>упаковка</option><option>порция</option></select></div>
+      </div>
+
+      <div class="field"><label class="label" for="fDesc">Описание</label>
+        <textarea id="fDesc" rows="3" maxlength="400" placeholder="Коротко: что это, из чего, какой вес"></textarea></div>
+
+      <label class="check"><input type="checkbox" id="fStock" checked> В наличии</label>
+
+      <div class="err" id="formErr" hidden></div>
+      <div class="sheet-btns">
+        <button type="button" class="ghost" id="cancel">Отмена</button>
+        <button type="button" class="send" id="save">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+</main>
+<script src="/assets/config.js"></script>
+<script src="/assets/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Домашние продукты — заказ</title>
+<meta name="theme-color" content="#161615">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <h1 id="shopName">Домашние продукты</h1>
+    <p id="shopTag"></p>
+    <a class="hero-tel" id="shopTel" href="#" hidden></a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="tools">
+    <input type="search" id="q" placeholder="Найти товар" aria-label="Поиск по товарам" autocomplete="off">
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Разделы"></nav>
+  <nav class="tabs subtabs" id="subtabs" aria-label="Подразделы" hidden></nav>
+
+  <section id="panel" class="grid" aria-live="polite">
+    <p class="note">Загружаем товары…</p>
+  </section>
+
+  <section class="block order" id="order" hidden>
+    <h2>Оформить заказ</h2>
+
+    <div class="field">
+      <label class="label" for="name">Ваше имя</label>
+      <input type="text" id="name" placeholder="Как к вам обращаться" autocomplete="name" maxlength="60">
+    </div>
+
+    <div class="field" id="getField">
+      <span class="label">Получение</span>
+      <div class="seg" id="get" role="radiogroup" aria-label="Получение">
+        <button type="button" role="radio" class="on" aria-checked="true" data-v="pickup">Самовывоз</button>
+        <button type="button" role="radio" aria-checked="false" data-v="delivery">Доставка</button>
+      </div>
+    </div>
+
+    <div class="field" id="addrField" hidden>
+      <label class="label" for="addr">Адрес доставки</label>
+      <input type="text" id="addr" placeholder="Улица, дом, квартира" autocomplete="street-address" maxlength="160">
+    </div>
+
+    <div class="field">
+      <label class="label" for="note">Дополнительное сообщение</label>
+      <textarea id="note" rows="3" maxlength="400" placeholder="Например: порезать на куски, позвонить перед доставкой"></textarea>
+    </div>
+
+    <div class="sum">
+      <span class="label">Ваш заказ</span>
+      <ul id="lines"></ul>
+      <div class="total"><span>Итого</span><strong id="total">0 ₽</strong></div>
+    </div>
+
+    <details class="preview">
+      <summary>Посмотреть сообщение</summary>
+      <pre id="msg"></pre>
+    </details>
+
+    <a id="send" class="send off" target="_blank" rel="noopener" aria-disabled="true">Отправить в WhatsApp</a>
+    <p class="hint">Заказ откроется в WhatsApp готовым сообщением, останется нажать «Отправить».</p>
+  </section>
+
+  <footer class="foot">
+    <div class="credit" role="img" aria-label="Made by Antracit">
+      <span class="credit-by">Made by</span>
+      <span class="credit-name">ANTRACIT</span>
+    </div>
+  </footer>
+</main>
+
+<div class="bar" id="bar" hidden>
+  <div class="bar-info"><span id="barCount">0 поз.</span><strong id="barTotal">0 ₽</strong></div>
+  <button type="button" id="barGo">Оформить</button>
+</div>
+
+<script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

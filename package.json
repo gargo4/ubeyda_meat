@@ -1,0 +1,12 @@
+{
+  "name": "produkty-shop",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Магазин продуктов с админкой. Данные и фото хранятся в Vercel Blob.",
+  "dependencies": {
+    "@vercel/blob": "^1.1.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
