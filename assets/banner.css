@@ -24,3 +24,12 @@
 .hero.flag p.lead{font-size:clamp(15px,3.9vw,19px);line-height:1.4;font-weight:600;color:#fff;margin:0 0 8px;max-width:34ch}
 .hero.flag p.how{font-size:13.5px;line-height:1.5;color:rgba(255,255,255,.78);margin:0 0 18px;max-width:40ch;padding-left:12px;border-left:2px solid rgba(236,211,154,.55)}
 @media(max-width:560px){.flag-diag{width:76px}.hero.flag .hero-in{padding-right:58px}}
+
+/* выпадающее меню: флаговая диагональ в правом нижнем углу */
+@media(max-width:760px){
+  .menu{overflow:hidden}
+  .menu::after{content:"";position:absolute;right:0;bottom:0;width:120px;height:100%;pointer-events:none;
+    background:linear-gradient(112deg,transparent 0 58%,#fff 58% 70%,#c83825 70%);
+    -webkit-mask:linear-gradient(180deg,transparent 0%,#000 55%);mask:linear-gradient(180deg,transparent 0%,#000 55%)}
+  .menu a{position:relative;z-index:1}
+}
