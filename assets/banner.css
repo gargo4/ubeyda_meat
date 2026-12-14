@@ -10,3 +10,17 @@
 .hero.flag .about-go{padding:10px 18px;font-size:14.5px}
 .hero.flag::before{z-index:3}
 @media(max-width:560px){.flag-diag{width:84px}.hero.flag .hero-in{padding-right:96px}}
+
+/* v2: текст на всю зелёную часть, красная зона ~15%, оформленный текст */
+.flag-diag{width:clamp(80px,26%,330px)}
+.hero.flag .hero-in{padding:28px clamp(70px,17%,240px) 28px calc(clamp(34px,6vw,56px) + 22px)}
+.hero.flag h1{display:flex;flex-direction:column;gap:2px;max-width:none;margin:0}
+.hero.flag .h-a{font-size:clamp(15px,3.6vw,22px);font-weight:700;letter-spacing:.02em;opacity:.9}
+.hero.flag .h-b{font-size:clamp(30px,8.4vw,60px);line-height:1.02}
+.h-rule{display:flex;align-items:center;gap:10px;margin:14px 0 14px;max-width:320px}
+.h-rule::before,.h-rule::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(236,211,154,.9),rgba(236,211,154,.15))}
+.h-rule::after{background:linear-gradient(90deg,rgba(236,211,154,.15),transparent)}
+.h-rule i{width:9px;height:9px;transform:rotate(45deg);background:#ecd39a;box-shadow:0 0 10px rgba(236,211,154,.6)}
+.hero.flag p.lead{font-size:clamp(15px,3.9vw,19px);line-height:1.4;font-weight:600;color:#fff;margin:0 0 8px;max-width:34ch}
+.hero.flag p.how{font-size:13.5px;line-height:1.5;color:rgba(255,255,255,.78);margin:0 0 18px;max-width:40ch;padding-left:12px;border-left:2px solid rgba(236,211,154,.55)}
+@media(max-width:560px){.flag-diag{width:76px}.hero.flag .hero-in{padding-right:58px}}
