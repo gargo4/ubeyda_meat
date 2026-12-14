@@ -108,11 +108,11 @@
     return new Promise(function (res, rej) {
       var img = new Image(), u = URL.createObjectURL(file);
       img.onload = function () {
-        var k = Math.min(1, 1200 / Math.max(img.width, img.height));
+        var k = Math.min(1, 1000 / Math.max(img.width, img.height));
         var w = Math.round(img.width * k), h = Math.round(img.height * k);
         var c = document.createElement('canvas'); c.width = w; c.height = h;
         c.getContext('2d').drawImage(img, 0, 0, w, h); URL.revokeObjectURL(u);
-        c.toBlob(function (b) { b ? res(b) : rej(new Error('compress')); }, 'image/jpeg', 0.82);
+        c.toBlob(function (b) { b ? res(b) : rej(new Error('compress')); }, 'image/jpeg', 0.75);
       };
       img.onerror = function () { URL.revokeObjectURL(u); rej(new Error('bad_image')); };
       img.src = u;
