@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="/assets/banner.css">
 <link rel="stylesheet" href="/assets/cart.css">
 <link rel="stylesheet" href="/assets/tabbar.css">
+<link rel="stylesheet" href="/assets/pages.css">
 </head>
 <body>
 <header class="top" id="top">
@@ -30,8 +31,8 @@
     </a>
     <nav class="menu" id="menu" aria-label="Главное меню">
       <a href="#top">Главная</a>
-      <a href="#about">О нас</a>
-      <a href="#contacts">Контакты</a>
+      <a href="#o-nas">О нас</a>
+      <a href="#kontakty">Контакты</a>
       <a href="#order" class="m-cart">Корзина <b id="menuCart" hidden>0</b></a>
     </nav>
     <a class="top-wa" id="topWa" href="#" target="_blank" rel="noopener">WhatsApp</a>
@@ -144,11 +145,31 @@
 </div>
 
 
+<div class="sheet" id="pAbout" hidden role="dialog" aria-modal="true" aria-labelledby="pAboutT">
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet-in">
+    <div class="sheet-hd"><h2 id="pAboutT">О нас</h2><button type="button" class="sheet-x" data-close aria-label="Закрыть">×</button></div>
+    <div class="sheet-flag" aria-hidden="true"></div>
+    <p class="story-intro" id="storyIntro"></p>
+    <ol class="story" id="storyList"></ol>
+    <a class="sheet-cta" href="#catalog" data-close>Перейти в каталог</a>
+  </div>
+</div>
+<div class="sheet" id="pContacts" hidden role="dialog" aria-modal="true" aria-labelledby="pContactsT">
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet-in">
+    <div class="sheet-hd"><h2 id="pContactsT">Контакты</h2><button type="button" class="sheet-x" data-close aria-label="Закрыть">×</button></div>
+    <div class="sheet-flag" aria-hidden="true"></div>
+    <div class="ccards" id="cCards"></div>
+    <div class="cinfo" id="cInfo"></div>
+  </div>
+</div>
+
 <nav class="tabbar" id="tabbar" aria-label="Нижнее меню">
   <a href="#top" data-t="top" class="on"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Главная</span></a>
   <a href="#catalog" data-t="catalog"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg><span>Каталог</span></a>
   <a href="#order" data-t="order"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span>Корзина</span><b id="tabCart" hidden>0</b></a>
-  <a href="#contacts" data-t="contacts"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.1"/></svg><span>О магазине</span></a>
+  <a href="#kontakty" data-t="kontakty"><svg viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.2 6.2l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/></svg><span>Контакты</span></a>
   <a href="#" id="tabWa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8.5 8.5 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z"/></svg><span>Написать</span></a>
 </nav>
 
@@ -157,5 +178,6 @@
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>
 <script src="/assets/nozoom.js"></script>
 <script src="/assets/tabbar.js"></script>
+<script src="/assets/pages.js"></script>
 </body>
 </html>
