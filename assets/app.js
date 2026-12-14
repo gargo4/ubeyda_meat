@@ -193,16 +193,24 @@
   function message() {
     var its = items(), total = its.reduce(function (s, p) { return s + lineSum(p); }, 0);
     var name = $('name').value.trim(), note = $('note').value.trim(), addr = $('addr').value.trim();
-    var L = ['Здравствуйте! Хочу сделать заказ.', ''];
-    if (name) L.push('Имя: ' + name);
-    if (SHOP.delivery === false || get === 'pickup') L.push('Получение: самовывоз');
-    else L.push('Получение: доставка' + (addr ? ', ' + addr : ''));
-    L.push('', 'Заказ:');
-    its.forEach(function (p) { L.push('• ' + p.name + ' — ' + num(qty[p.id]) + ' ' + p.unit + (p.price > 0 ? ' × ' + fmt(p.price) + ' = ' + fmt(lineSum(p)) : ' (цена по запросу)')); });
-    L.push('', 'Итого: ' + fmt(total));
-    if (note) L.push('', 'Комментарий: ' + note);
+    var ask = its.some(function (p) { return !(p.price > 0); });
+    var L = ['Де дика хуьлда! Хочу сделать заказ.', ''];
+    if (name) L.push('Меня зовут: ' + name);
+    if (SHOP.delivery === false || get === 'pickup') L.push('Заберу сам(а)');
+    else L.push('Нужна доставка' + (addr ? ': ' + addr : ''));
+    L.push('', 'Мой заказ:');
+    its.forEach(function (p, i) {
+      L.push((i + 1) + '. ' + p.name + ' — ' + num(qty[p.id]) + ' ' + p.unit +
+        (p.price > 0 ? ' (по ' + fmt(p.price) + ') = ' + fmt(lineSum(p)) : ', цену уточню у вас'));
+    });
+    L.push('');
+    if (total > 0) L.push('Сумма: ' + fmt(total) + (ask ? ' + товары, цену которых уточню' : ''));
+    else L.push('Подскажите, пожалуйста, сколько выйдет по цене.');
+    if (note) L.push('', 'Пожелания: ' + note);
+    L.push('', 'Баркалла!');
     return { text: L.join('\n'), items: its, total: total };
   }
+
 
   function update() {
     var m = message(), ok = m.items.length > 0;
