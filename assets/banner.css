@@ -1,0 +1,8 @@
+.night{max-width:1100px;margin:16px auto 0;padding:0 16px}
+.night figure{margin:0;position:relative;overflow:hidden;border-radius:20px;border:1px solid transparent;
+  background:linear-gradient(#111,#111) padding-box,var(--edge) border-box;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.night img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 55%;opacity:0;transition:opacity .6s ease}
+.night img.ld{opacity:1}
+.night figure::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 42%,rgba(255,220,150,.14) 50%,transparent 58%);animation:sheen 7s ease-in-out infinite}
+@media(min-width:900px){.night img{aspect-ratio:21/9}}
+@media(prefers-reduced-motion:reduce){.night figure::after{display:none}}
