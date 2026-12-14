@@ -159,11 +159,9 @@
     pn.classList.remove('swap'); void pn.offsetWidth; pn.classList.add('swap');
   }
 
-  $('panel').addEventListener('click', function (e) {
-    var b = e.target.closest('button[data-a]'); if (!b) return;
-    var p = byId[b.dataset.id]; if (!p) return;
-    var was = qty[p.id] || 0, st = stepOf(p);
-    var now = Math.max(0, Math.round((was + (b.dataset.a === 'inc' ? st : -st)) * 100) / 100);
+  function setQty(id, now) {
+    var p = byId[id]; if (!p) return;
+    now = Math.max(0, Math.round(now * 100) / 100);
     if (now) qty[p.id] = now; else delete qty[p.id];
     saveCart();
     var card = document.querySelector('[data-card="' + p.id.replace(/"/g, '') + '"]');
@@ -171,11 +169,25 @@
       card.classList.toggle('sel', now > 0);
       card.style.animation = 'none';
       card.querySelector('.ctl').innerHTML = ctl(p);
-      var again = card.querySelector('.step button[data-a="' + b.dataset.a + '"]');
-      if (again) again.focus();
     }
     update();
+  }
+  function bump(id, dir) { var p = byId[id]; if (p) setQty(id, (qty[id] || 0) + dir * stepOf(p)); }
+
+  $('panel').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-a]'); if (!b) return;
+    bump(b.dataset.id, b.dataset.a === 'inc' ? 1 : -1);
+    var again = document.querySelector('[data-card="' + b.dataset.id + '"] .step button[data-a="' + b.dataset.a + '"]');
+    if (again) again.focus();
   });
+  function cartClick(e) {
+    var b = e.target.closest('button[data-c]'); if (!b) return;
+    var id = b.dataset.id, a = b.dataset.c;
+    if (a === 'rm') { var el = b.closest('[data-row]'); if (el) { el.classList.add('out'); setTimeout(function () { setQty(id, 0); }, 180); } else setQty(id, 0); }
+    else bump(id, a === 'inc' ? 1 : -1);
+  }
+  $('cartList').addEventListener('click', cartClick);
+  $('barThumbs').addEventListener('click', cartClick);
 
   // ---- форма ----
   $('get').addEventListener('click', function (e) {
@@ -214,9 +226,22 @@
 
   function update() {
     var m = message(), ok = m.items.length > 0;
-    $('order').hidden = !ok;
+    $('cartEmpty').hidden = ok;
+    $('orderForm').hidden = !ok;
+    var mc = $('menuCart'); mc.hidden = !ok; mc.textContent = m.items.length;
+    var pic = function (p) { return p.img ? '<img src="' + esc(p.img) + '" alt="" loading="lazy">' : '<span class="noimg"></span>'; };
+    $('cartList').innerHTML = m.items.map(function (p) {
+      return '<li data-row="' + esc(p.id) + '"><div class="ci">' + pic(p) + '</div>' +
+        '<div class="cn"><b>' + esc(p.name) + '</b><small>' + (p.price > 0 ? fmt(p.price) + ' / ' + esc(p.unit) : 'Цена по запросу') + '</small>' +
+        '<div class="cs"><button type="button" data-c="dec" data-id="' + esc(p.id) + '" aria-label="Меньше">−</button><span>' + num(qty[p.id]) + ' ' + esc(p.unit) + '</span><button type="button" data-c="inc" data-id="' + esc(p.id) + '" aria-label="Больше">+</button></div></div>' +
+        '<div class="cr"><button type="button" class="x" data-c="rm" data-id="' + esc(p.id) + '" aria-label="Убрать ' + esc(p.name) + '">×</button><span>' + (p.price > 0 ? fmt(lineSum(p)) : '') + '</span></div></li>';
+    }).join('');
+    $('barThumbs').innerHTML = m.items.map(function (p) {
+      return '<div class="bt" data-row="' + esc(p.id) + '" title="' + esc(p.name) + '">' + pic(p) +
+        '<button type="button" class="x" data-c="rm" data-id="' + esc(p.id) + '" aria-label="Убрать ' + esc(p.name) + '">×</button></div>';
+    }).join('');
     $('lines').innerHTML = m.items.map(function (p) {
-      return '<li><span>' + esc(p.name) + ' · ' + num(qty[p.id]) + ' ' + esc(p.unit) + '</span><span>' + fmt(lineSum(p)) + '</span></li>';
+      return '<li><span>' + esc(p.name) + ' · ' + num(qty[p.id]) + ' ' + esc(p.unit) + '</span><span>' + (p.price > 0 ? fmt(lineSum(p)) : 'по запросу') + '</span></li>';
     }).join('');
     $('total').textContent = m.total > 0 ? fmt(m.total) : 'по запросу';
     $('msg').textContent = m.text;
@@ -234,7 +259,7 @@
   var inForm = false;
   $('barGo').addEventListener('click', function () { $('order').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (en) { inForm = en[0].isIntersecting; $('bar').hidden = inForm || !items().length; }, { threshold: 0.15 }).observe($('order'));
+    new IntersectionObserver(function (en) { inForm = en[0].isIntersecting; $('bar').hidden = inForm || !items().length; }, { threshold: 0.05 }).observe($('order'));
   }
 
   loadCart();

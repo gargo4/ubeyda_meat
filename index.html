@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="stylesheet" href="/assets/rich.css">
 <link rel="stylesheet" href="/assets/banner.css">
+<link rel="stylesheet" href="/assets/cart.css">
 </head>
 <body>
 <header class="top" id="top">
@@ -31,6 +32,7 @@
       <a href="#about">О нас</a>
       <a href="#catalog">Товары</a>
       <a href="#contacts">Контакты</a>
+      <a href="#order" class="m-cart">Корзина <b id="menuCart" hidden>0</b></a>
     </nav>
     <a class="top-wa" id="topWa" href="#" target="_blank" rel="noopener">WhatsApp</a>
     <button type="button" class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -66,8 +68,12 @@
     <p class="note">Загружаем товары…</p>
   </section>
 
-  <section class="block order" id="order" hidden>
-    <h2>Оформить заказ</h2>
+  <section class="block order" id="order">
+    <h2>Корзина</h2>
+    <p class="cart-empty" id="cartEmpty">Корзина пока пустая. Добавьте товары из каталога, и они появятся здесь.</p>
+    <ul class="cart" id="cartList"></ul>
+    <div id="orderForm" hidden>
+    <h3 class="sub-h">Оформление</h3>
 
     <div class="field">
       <label class="label" for="name">Ваше имя</label>
@@ -110,6 +116,7 @@
 
     <a id="send" class="send off" target="_blank" rel="noopener" aria-disabled="true">Отправить в WhatsApp</a>
     <p class="hint">Заказ откроется в WhatsApp готовым сообщением, останется нажать «Отправить».</p>
+    </div>
   </section>
 
   <section class="block contacts" id="contacts">
@@ -129,8 +136,11 @@
 </main>
 
 <div class="bar" id="bar" hidden>
+  <div class="bar-thumbs" id="barThumbs" aria-label="Выбранные товары"></div>
+  <div class="bar-row">
   <div class="bar-info"><span id="barCount">0 поз.</span><strong id="barTotal">0 ₽</strong></div>
   <button type="button" id="barGo">Оформить</button>
+  </div>
 </div>
 
 <script src="/assets/config.js"></script>

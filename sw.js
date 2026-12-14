@@ -1,6 +1,6 @@
 // Сначала сеть, при отсутствии интернета — последняя сохранённая копия страницы.
 // Заказы и данные (/api) не кэшируются, чтобы товары всегда были свежими.
-const CACHE = 'shop-v21';
+const CACHE = 'shop-v22';
 const SHELL = ['/', '/assets/style.css', '/assets/app.js', '/assets/config.js', '/icons/icon-192.png'];
 
 self.addEventListener('install', (e) => {
