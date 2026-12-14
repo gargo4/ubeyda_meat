@@ -38,3 +38,5 @@
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;padding:12px 18px;border-radius:12px;background:#1f8a4b;color:#fff;font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 .toast[hidden]{display:none}
 .toast.bad{background:#b3382c}
+html,body,button,a,input,textarea,select{touch-action:manipulation}
+input,textarea,select{font-size:16px}

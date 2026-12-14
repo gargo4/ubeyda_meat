@@ -204,3 +204,4 @@ html{scroll-padding-top:70px}
 .fadeimg .pic img.ld{opacity:1}
 .tile img{transition:opacity .4s ease}
 @media(prefers-reduced-motion:reduce){#panel.swap{animation:none}.fadeimg .pic img{transition:none}}
+html,body,button,a{touch-action:manipulation}

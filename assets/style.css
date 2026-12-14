@@ -204,3 +204,8 @@ html{scroll-padding-top:70px}
 .fadeimg .pic img.ld{opacity:1}
 .tile img{transition:opacity .4s ease}
 @media(prefers-reduced-motion:reduce){#panel.swap{animation:none}.fadeimg .pic img{transition:none}}
+
+/* антизум: без двойного тапа и масштабирования */
+html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
+button,a,input,textarea,select{touch-action:manipulation}
+input,textarea,select{font-size:16px}
