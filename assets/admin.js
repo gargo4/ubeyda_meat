@@ -54,7 +54,7 @@
     $('list').innerHTML = products.map(function (p) {
       return '<div class="arow' + (p.inStock === false ? ' out' : '') + '" data-id="' + esc(p.id) + '">' +
         '<div class="th">' + (p.img ? '<img src="' + esc(p.img) + '" alt="">' : 'Нет фото') + '</div>' +
-        '<div class="info"><b>' + esc(p.name) + '</b><span>' + esc(p.category) + (p.sub ? ' · ' + esc(p.sub) : '') + ' · ' + fmt(p.price) + ' / ' + esc(p.unit) + '</span>' +
+        '<div class="info"><b>' + esc(p.name) + '</b><span>' + esc(p.category) + (p.sub ? ' · ' + esc(p.sub) : '') + ' · ' + (p.price > 0 ? fmt(p.price) + ' / ' + esc(p.unit) : 'цена по запросу') + '</span>' +
         (p.inStock === false ? '<span>Нет в наличии</span>' : '') + '</div>' +
         '<div class="acts"><button type="button" data-a="edit">Изменить</button><button type="button" class="del" data-a="del">Убрать</button></div></div>';
     }).join('');

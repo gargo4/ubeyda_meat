@@ -48,7 +48,7 @@ button{cursor:pointer}
 .card:hover{border-color:var(--green-hi);transform:translateY(-3px)}
 .card.sel{border-color:var(--green-hi);background:linear-gradient(180deg,var(--green-soft),var(--surface) 60%)}
 .card.out{opacity:.55}
-.pic{aspect-ratio:4/3;background:var(--surface2);overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px}
+.pic{aspect-ratio:1/1;background:var(--surface2);overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px}
 .pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s var(--ease)}
 .card:hover .pic img{transform:scale(1.05)}
 .cb{padding:14px 14px 16px;display:flex;flex-direction:column;gap:6px;flex:1}

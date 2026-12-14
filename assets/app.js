@@ -128,7 +128,7 @@
       '<div class="pic">' + (p.img ? '<img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy">' : 'Нет фото') + '</div>' +
       '<div class="cb"><span class="cat">' + esc(p.sub || p.category) + '</span><h3>' + esc(p.name) + '</h3>' +
       (p.desc ? '<p>' + esc(p.desc) + '</p>' : '<p></p>') +
-      '<div class="row"><span class="price">' + fmt(p.price) + ' <small>/ ' + esc(p.unit) + '</small></span><span class="ctl">' + ctl(p) + '</span></div></div></article>';
+      '<div class="row"><span class="price">' + (p.price > 0 ? fmt(p.price) + ' <small>/ ' + esc(p.unit) + '</small>' : '<small>Цена по запросу</small>') + '</span><span class="ctl">' + ctl(p) + '</span></div></div></article>';
   }
 
   function render() {
@@ -179,7 +179,7 @@
     if (SHOP.delivery === false || get === 'pickup') L.push('Получение: самовывоз');
     else L.push('Получение: доставка' + (addr ? ', ' + addr : ''));
     L.push('', 'Заказ:');
-    its.forEach(function (p) { L.push('• ' + p.name + ' — ' + num(qty[p.id]) + ' ' + p.unit + ' × ' + fmt(p.price) + ' = ' + fmt(lineSum(p))); });
+    its.forEach(function (p) { L.push('• ' + p.name + ' — ' + num(qty[p.id]) + ' ' + p.unit + (p.price > 0 ? ' × ' + fmt(p.price) + ' = ' + fmt(lineSum(p)) : ' (цена по запросу)')); });
     L.push('', 'Итого: ' + fmt(total));
     if (note) L.push('', 'Комментарий: ' + note);
     return { text: L.join('\n'), items: its, total: total };
