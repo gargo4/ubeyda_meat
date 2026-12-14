@@ -15,7 +15,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/rich.css">
 </head>
 <body>
 <header class="top" id="top">
@@ -36,11 +37,18 @@
 </header>
 
 <section class="hero" id="about" aria-labelledby="aboutTitle">
+  <svg class="hero-mnt" viewBox="0 0 600 170" aria-hidden="true"><path fill="#fff" d="M0 170 70 118l32 18 68-78 40 34 62-76 54 52 28-20 76 74 40-24 70 58 60-40v54z"/><path fill="none" stroke="#fff" stroke-width="3" d="M210 74l22 20 18-26M332 70l-16 18"/></svg>
   <div class="hero-in">
     <h1 id="aboutTitle">Iубайд — мясо сушёное</h1>
     <p id="aboutText"></p>
-    <a class="about-go" href="#catalog">Выбрать товары</a>
+    <div class="hero-acts"><a class="about-go" href="#catalog">Выбрать товары</a></div>
+    <ul class="hero-chips">
+      <li>Сушёное мясо</li>
+      <li>Молочное</li>
+      <li>Доставка</li>
+    </ul>
   </div>
+  <div class="orn" aria-hidden="true"></div>
 </section>
 
 
@@ -127,8 +135,8 @@
   <button type="button" id="barGo">Оформить</button>
 </div>
 
-<script src="assets/config.js"></script>
-<script src="assets/app.js"></script>
+<script src="/assets/config.js"></script>
+<script src="/assets/app.js"></script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>
 </body>
 </html>

@@ -42,8 +42,9 @@
   function loadCart() { try { qty = JSON.parse(localStorage.getItem('shop_cart') || '{}') || {}; } catch (e) { qty = {}; } }
 
   // ---- загрузка товаров ----
+  function plural(n) { var a = n % 10, b = n % 100; return (a === 1 && b !== 11) ? 'товар' : (a >= 2 && a <= 4 && (b < 12 || b > 14)) ? 'товара' : 'товаров'; }
   function fetchProducts(tries) {
-    return fetch('api/products', { cache: 'no-store' })
+    return fetch('/api/products', { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .catch(function (e) {
         if (tries <= 1) throw e;
@@ -84,7 +85,7 @@
     $('sections').hidden = !products.length;
     $('sections').innerHTML = secs.filter(function (n) { return count[n]; }).map(function (n) {
       var pic = ''; products.some(function (p) { if (p.category === n && p.img) { pic = p.img; return true; } });
-      return '<button type="button" class="tile" data-c="' + esc(n) + '">' + (pic ? '<img src="' + esc(pic) + '" alt="" loading="lazy">' : '') + '<span class="tile-t">' + esc(n) + '</span><span class="tile-n">' + count[n] + '</span></button>';
+      return '<button type="button" class="tile" data-c="' + esc(n) + '">' + (pic ? '<img src="' + esc(pic) + '" alt="" loading="lazy">' : '') + '<span class="tile-t">' + esc(n) + '</span><span class="tile-n">' + count[n] + ' ' + plural(count[n]) + '</span></button>';
     }).join('');
   }
   $('sections').addEventListener('click', function (e) {
@@ -209,7 +210,7 @@
     $('lines').innerHTML = m.items.map(function (p) {
       return '<li><span>' + esc(p.name) + ' · ' + num(qty[p.id]) + ' ' + esc(p.unit) + '</span><span>' + fmt(lineSum(p)) + '</span></li>';
     }).join('');
-    $('total').textContent = fmt(m.total);
+    $('total').textContent = m.total > 0 ? fmt(m.total) : 'по запросу';
     $('msg').textContent = m.text;
     var send = $('send');
     var needAddr = SHOP.delivery !== false && get === 'delivery' && !$('addr').value.trim();
@@ -219,7 +220,7 @@
     if (can) send.href = 'https://wa.me/' + contacts()[to].whatsapp + '?text=' + encodeURIComponent(m.text); else send.removeAttribute('href');
     $('bar').hidden = !ok || inForm;
     $('barCount').textContent = m.items.length + ' поз.';
-    $('barTotal').textContent = fmt(m.total);
+    $('barTotal').textContent = m.total > 0 ? fmt(m.total) : 'Цена по запросу';
   }
 
   var inForm = false;

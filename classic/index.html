@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iубайд — заказ</title>
+<meta name="theme-color" content="#034a17">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Iубайд">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style-classic.css">
+</head>
+<body>
+<header class="top" id="top">
+  <div class="top-in">
+    <a class="brand" href="#top" aria-label="Iубайд, на главную">
+      <img src="/icons/icon-192.png" alt="" width="40" height="40">
+      <span id="shopName">Iубайд</span>
+    </a>
+    <nav class="menu" id="menu" aria-label="Главное меню">
+      <a href="#top">Главная</a>
+      <a href="#about">О нас</a>
+      <a href="#catalog">Товары</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="top-wa" id="topWa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+    <button type="button" class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="hero" id="about" aria-labelledby="aboutTitle">
+  <div class="hero-in">
+    <h1 id="aboutTitle">Iубайд — мясо сушёное</h1>
+    <p id="aboutText"></p>
+    <a class="about-go" href="#catalog">Выбрать товары</a>
+  </div>
+</section>
+
+
+<main class="wrap">
+  
+
+  <section class="tiles" id="sections" aria-label="Разделы"></section>
+
+  <h2 class="sec-title" id="catalogTitle">Товары</h2>
+  <div class="tools" id="catalog">
+    <input type="search" id="q" placeholder="Найти товар" aria-label="Поиск по товарам" autocomplete="off">
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Разделы"></nav>
+  <nav class="tabs subtabs" id="subtabs" aria-label="Подразделы" hidden></nav>
+
+  <section id="panel" class="grid" aria-live="polite">
+    <p class="note">Загружаем товары…</p>
+  </section>
+
+  <section class="block order" id="order" hidden>
+    <h2>Оформить заказ</h2>
+
+    <div class="field">
+      <label class="label" for="name">Ваше имя</label>
+      <input type="text" id="name" placeholder="Как к вам обращаться" autocomplete="name" maxlength="60">
+    </div>
+
+    <div class="field" id="getField">
+      <span class="label">Получение</span>
+      <div class="seg" id="get" role="radiogroup" aria-label="Получение">
+        <button type="button" role="radio" class="on" aria-checked="true" data-v="pickup">Самовывоз</button>
+        <button type="button" role="radio" aria-checked="false" data-v="delivery">Доставка</button>
+      </div>
+    </div>
+
+    <div class="field" id="addrField" hidden>
+      <label class="label" for="addr">Адрес доставки</label>
+      <input type="text" id="addr" placeholder="Улица, дом, квартира" autocomplete="street-address" maxlength="160">
+    </div>
+
+    <div class="field" id="toField" hidden>
+      <span class="label">Куда отправить заказ</span>
+      <div class="seg" id="to" role="radiogroup" aria-label="Куда отправить заказ"></div>
+    </div>
+
+    <div class="field">
+      <label class="label" for="note">Дополнительное сообщение</label>
+      <textarea id="note" rows="3" maxlength="400" placeholder="Например: порезать на куски, позвонить перед доставкой"></textarea>
+    </div>
+
+    <div class="sum">
+      <span class="label">Ваш заказ</span>
+      <ul id="lines"></ul>
+      <div class="total"><span>Итого</span><strong id="total">0 ₽</strong></div>
+    </div>
+
+    <details class="preview">
+      <summary>Посмотреть сообщение</summary>
+      <pre id="msg"></pre>
+    </details>
+
+    <a id="send" class="send off" target="_blank" rel="noopener" aria-disabled="true">Отправить в WhatsApp</a>
+    <p class="hint">Заказ откроется в WhatsApp готовым сообщением, останется нажать «Отправить».</p>
+  </section>
+
+  <section class="block contacts" id="contacts">
+    <h2>Контакты</h2>
+    <ul class="clist" id="cList">
+      <li id="cAddrRow" hidden><span>Адрес</span><b id="cAddr"></b></li>
+      <li id="cHoursRow" hidden><span>Часы работы</span><b id="cHours"></b></li>
+    </ul>
+  </section>
+
+  <footer class="foot">
+    <div class="credit" role="img" aria-label="Made by Antracit">
+      <span class="credit-by">Made by</span>
+      <span class="credit-name">ANTRACIT</span>
+    </div>
+  </footer>
+</main>
+
+<div class="bar" id="bar" hidden>
+  <div class="bar-info"><span id="barCount">0 поз.</span><strong id="barTotal">0 ₽</strong></div>
+  <button type="button" id="barGo">Оформить</button>
+</div>
+
+<script src="/assets/config.js"></script>
+<script src="/assets/app.js"></script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>
+</body>
+</html>
