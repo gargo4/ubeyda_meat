@@ -132,3 +132,7 @@ button{cursor:pointer}
 .block{border-radius:16px}
 .field input,.field textarea{border-radius:10px}
 .bar{border-radius:14px}
+.cb{gap:4px}
+.cb h3{min-height:2.4em;display:flex;align-items:flex-start}
+.row{margin-top:auto;padding-top:8px}
+@media(max-width:520px){.cb h3{min-height:2.4em}}
