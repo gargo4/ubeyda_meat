@@ -58,6 +58,7 @@
     Object.keys(qty).forEach(function (id) { if (!byId[id] || byId[id].inStock === false) delete qty[id]; });
     if (cat !== 'Все' && !products.some(function (p) { return p.category === cat; })) cat = 'Все';
     drawTabs(); drawTiles(); render(); update();
+    if ($('pView') && /^#p-/.test(location.hash) && !vOpen) viewRoute();
   }
   function load() {
     return fetchProducts(4)
@@ -175,7 +176,8 @@
   function bump(id, dir) { var p = byId[id]; if (p) setQty(id, (qty[id] || 0) + dir * stepOf(p)); }
 
   $('panel').addEventListener('click', function (e) {
-    var b = e.target.closest('button[data-a]'); if (!b) return;
+    var b = e.target.closest('button[data-a]');
+    if (!b) { var c = e.target.closest('[data-card]'); if (c && $('pView')) location.hash = '#p-' + encodeURIComponent(c.dataset.card); return; }
     bump(b.dataset.id, b.dataset.a === 'inc' ? 1 : -1);
     var again = document.querySelector('[data-card="' + b.dataset.id + '"] .step button[data-a="' + b.dataset.a + '"]');
     if (again) again.focus();
@@ -188,6 +190,52 @@
   }
   if ($('cartList')) $('cartList').addEventListener('click', cartClick);
   if ($('barThumbs')) $('barThumbs').addEventListener('click', cartClick);
+
+
+  // ---- страница товара ----
+  var vOpen = null;
+  function viewHtml(p) {
+    var more = products.filter(function (x) { return x.id !== p.id && x.category === p.category; }).slice(0, 10);
+    return '<div class="pv-top"><button type="button" class="pv-back" data-back aria-label="Назад">‹</button><span>' + esc(p.category) + '</span><a class="pv-cart" href="#order" data-back-to="order" aria-label="Корзина"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></a></div>' +
+      '<div class="pv-pic">' + (p.img ? '<img src="' + esc(p.img) + '" alt="' + esc(p.name) + '">' : '<div class="pv-nopic">Нет фото</div>') + '</div>' +
+      '<div class="pv-body"><span class="cat">' + esc(p.sub || p.category) + '</span>' +
+      '<h1 class="pv-name">' + esc(p.name) + '</h1>' +
+      '<div class="pv-price">' + (p.price > 0 ? fmt(p.price) + ' <small>/ ' + esc(p.unit) + '</small>' : 'Цена по запросу') + '</div>' +
+      (p.inStock === false ? '<p class="pv-out">Сейчас нет в наличии</p>' : '') +
+      '<p class="pv-desc">' + (p.desc ? esc(p.desc) : 'Подробности уточните у продавца при заказе в WhatsApp.') + '</p>' +
+      '<dl class="pv-info"><div><dt>Раздел</dt><dd>' + esc(p.category) + '</dd></div>' + (p.sub ? '<div><dt>Подраздел</dt><dd>' + esc(p.sub) + '</dd></div>' : '') +
+      '<div><dt>Продаётся</dt><dd>' + (p.unit === 'кг' ? 'на вес, шаг 0,5 кг' : p.unit === 'л' ? 'на литры, шаг 0,5 л' : 'поштучно') + '</dd></div></dl>' +
+      (more.length ? '<h3 class="pv-more-h">Ещё в разделе</h3><div class="pv-more">' + more.map(function (x) {
+        return '<button type="button" class="pv-mini" data-open="' + esc(x.id) + '">' + (x.img ? '<img src="' + esc(x.img) + '" alt="" loading="lazy">' : '<span></span>') + '<b>' + esc(x.name) + '</b></button>';
+      }).join('') + '</div>' : '') + '</div>' +
+      '<div class="pv-bar"><div class="pv-bar-p">' + (p.price > 0 ? fmt(p.price) + ' <small>/ ' + esc(p.unit) + '</small>' : '<small>Цена по запросу</small>') + '</div><div class="ctl pv-ctl">' + ctl(p) + '</div></div>';
+  }
+  function openView(id) {
+    var v = $('pView'); if (!v) return; var p = byId[id]; if (!p) return;
+    vOpen = id; v.innerHTML = viewHtml(p); v.scrollTop = 0;
+    v.hidden = false; void v.offsetWidth; v.classList.add('in'); document.body.classList.add('pv-open');
+    var im = v.querySelector('.pv-pic img'); if (im) { if (im.complete) im.classList.add('ld'); else im.onload = function () { im.classList.add('ld'); }; }
+  }
+  function closeView() {
+    var v = $('pView'); if (!v || !vOpen) return; vOpen = null;
+    v.classList.remove('in'); document.body.classList.remove('pv-open');
+    setTimeout(function () { if (!vOpen) v.hidden = true; }, 300);
+  }
+  function viewRoute() {
+    var m = /^#p-(.+)$/.exec(location.hash);
+    if (m) { var id = decodeURIComponent(m[1]); if (byId[id]) openView(id); } else closeView();
+  }
+  if ($('pView')) {
+    window.addEventListener('hashchange', viewRoute);
+    $('pView').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-a]');
+      if (b) { bump(b.dataset.id, b.dataset.a === 'inc' ? 1 : -1); return; }
+      var o = e.target.closest('[data-open]'); if (o) { location.replace('#p-' + encodeURIComponent(o.dataset.open)); return; }
+      if (e.target.closest('[data-back]')) { if (history.length > 1 && /^#p-/.test(location.hash)) history.back(); else { history.replaceState(null, '', location.pathname); closeView(); } return; }
+      var t = e.target.closest('[data-back-to]');
+      if (t) { e.preventDefault(); history.replaceState(null, '', location.pathname); closeView(); setTimeout(function () { $(t.dataset.backTo).scrollIntoView({ behavior: 'smooth' }); }, 120); }
+    });
+  }
 
   // ---- форма ----
   $('get').addEventListener('click', function (e) {
@@ -225,6 +273,7 @@
 
 
   function update() {
+    if (vOpen && $('pView')) { var vc = $('pView').querySelector('.pv-ctl'); if (vc && byId[vOpen]) vc.innerHTML = ctl(byId[vOpen]); }
     var m = message(), ok = m.items.length > 0;
     if (!$('cartList')) { $('order').hidden = !ok; } else {
     $('cartEmpty').hidden = ok;
