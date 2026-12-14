@@ -186,3 +186,6 @@ html{scroll-padding-top:70px}
 .clist a{color:var(--green-hi)}
 .clist li[hidden]{display:none}
 .about{margin-top:18px}
+
+.cc{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;justify-content:flex-end}
+.clist a.wa{color:var(--muted);font-weight:500;font-size:14px}

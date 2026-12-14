@@ -11,12 +11,27 @@
 
   // ---- шапка ----
   $('shopName').textContent = SHOP.name || 'Магазин';
-  var waHref = 'https://wa.me/' + SHOP.whatsapp;
-  $('topWa').href = waHref; $('cWa').href = waHref;
+  function contacts() { return (SHOP.contacts && SHOP.contacts.length) ? SHOP.contacts : [{ label: '', whatsapp: SHOP.whatsapp, phone: SHOP.phone || '' }]; }
+  var to = 0;
+  $('topWa').href = 'https://wa.me/' + contacts()[0].whatsapp;
+  $('cList').insertAdjacentHTML('afterbegin', contacts().map(function (c) {
+    return '<li><span>' + esc(c.label || 'Телефон') + '</span><span class="cc"><a href="tel:' + esc(String(c.phone).replace(/[^+\d]/g, '')) + '">' + esc(c.phone) + '</a><a class="wa" href="https://wa.me/' + esc(c.whatsapp) + '" target="_blank" rel="noopener">WhatsApp</a></span></li>';
+  }).join(''));
+  if (contacts().length > 1) {
+    $('toField').hidden = false;
+    $('to').innerHTML = contacts().map(function (c, i) {
+      return '<button type="button" role="radio" class="' + (i === 0 ? 'on' : '') + '" aria-checked="' + (i === 0) + '" data-i="' + i + '">' + esc(c.phone) + '</button>';
+    }).join('');
+    $('to').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-i]'); if (!b) return;
+      to = +b.dataset.i;
+      $('to').querySelectorAll('button').forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-checked', on); });
+      update();
+    });
+  }
   document.title = (SHOP.name || 'Магазин') + ' — заказ';
   $('burger').addEventListener('click', function () { var o = document.body.classList.toggle('menu-open'); this.setAttribute('aria-expanded', o); });
   $('menu').addEventListener('click', function (e) { if (e.target.closest('a')) { document.body.classList.remove('menu-open'); $('burger').setAttribute('aria-expanded', false); } });
-  if (SHOP.phone) { var t = $('cTel'); t.textContent = SHOP.phone; t.href = 'tel:' + SHOP.phone.replace(/[^+\d]/g, ''); }
   if (SHOP.address) { $('cAddr').textContent = SHOP.address; $('cAddrRow').hidden = false; }
   if (SHOP.hours) { $('cHours').textContent = SHOP.hours; $('cHoursRow').hidden = false; }
   if (SHOP.about) $('aboutText').textContent = SHOP.about; else $('about').hidden = true;
@@ -183,7 +198,7 @@
     var can = ok && !needAddr;
     send.classList.toggle('off', !can);
     send.setAttribute('aria-disabled', !can);
-    if (can) send.href = 'https://wa.me/' + SHOP.whatsapp + '?text=' + encodeURIComponent(m.text); else send.removeAttribute('href');
+    if (can) send.href = 'https://wa.me/' + contacts()[to].whatsapp + '?text=' + encodeURIComponent(m.text); else send.removeAttribute('href');
     $('bar').hidden = !ok || inForm;
     $('barCount').textContent = m.items.length + ' поз.';
     $('barTotal').textContent = fmt(m.total);

@@ -81,6 +81,11 @@
       <input type="text" id="addr" placeholder="Улица, дом, квартира" autocomplete="street-address" maxlength="160">
     </div>
 
+    <div class="field" id="toField" hidden>
+      <span class="label">Куда отправить заказ</span>
+      <div class="seg" id="to" role="radiogroup" aria-label="Куда отправить заказ"></div>
+    </div>
+
     <div class="field">
       <label class="label" for="note">Дополнительное сообщение</label>
       <textarea id="note" rows="3" maxlength="400" placeholder="Например: порезать на куски, позвонить перед доставкой"></textarea>
@@ -103,9 +108,7 @@
 
   <section class="block contacts" id="contacts">
     <h2>Контакты</h2>
-    <ul class="clist">
-      <li><span>Телефон</span><a id="cTel" href="#"></a></li>
-      <li><span>WhatsApp</span><a id="cWa" href="#" target="_blank" rel="noopener">Написать нам</a></li>
+    <ul class="clist" id="cList">
       <li id="cAddrRow" hidden><span>Адрес</span><b id="cAddr"></b></li>
       <li id="cHoursRow" hidden><span>Часы работы</span><b id="cHours"></b></li>
     </ul>
