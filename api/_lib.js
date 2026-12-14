@@ -112,16 +112,21 @@ async function seedOnce() {
   if (seedDone) return;
   seedDone = true;
   try {
-    const seed = require('../data/seed.json').products || [];
+    const data = require('../data/seed.json');
+    const seed = data.products || [], patches = data.patches || [];
     const rec = (await readBlobJson('data/seeded.json')) || { ids: [] };
     const fresh = seed.filter(function (p) { return rec.ids.indexOf(p.id) < 0; });
-    if (!fresh.length) return;
-    const cur = await loadProducts();
+    const fp = patches.filter(function (x) { return rec.ids.indexOf(x.key) < 0; });
+    if (!fresh.length && !fp.length) return;
+    let cur = await loadProducts();
     const have = {};
     cur.forEach(function (p) { have[p.id] = 1; });
     const add = fresh.map(cleanProduct).filter(function (p) { return p && !have[p.id]; });
-    if (add.length) await saveProducts(cur.concat(add));
-    await put('data/seeded.json', JSON.stringify({ ids: rec.ids.concat(fresh.map(function (p) { return p.id; })) }), { access: 'public', contentType: 'application/json', addRandomSuffix: false, allowOverwrite: true, cacheControlMaxAge: 60 });
+    cur = cur.concat(add);
+    fp.forEach(function (x) { cur = cur.map(function (p) { return p.id === x.id ? (cleanProduct(Object.assign({}, p, x.set)) || p) : p; }); });
+    await saveProducts(cur);
+    const ids = rec.ids.concat(fresh.map(function (p) { return p.id; }), fp.map(function (x) { return x.key; }));
+    await put('data/seeded.json', JSON.stringify({ ids: ids }), { access: 'public', contentType: 'application/json', addRandomSuffix: false, allowOverwrite: true, cacheControlMaxAge: 60 });
   } catch (e) { seedDone = false; }
 }
 

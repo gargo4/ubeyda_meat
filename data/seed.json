@@ -87,6 +87,70 @@
    "desc": "",
    "img": "https://ubeydamet33.vercel.app/photos/kolbasa-koltso.jpg",
    "inStock": true
+  },
+  {
+   "id": "p-utka",
+   "name": "Утка, гусь домашние",
+   "category": "Мясная продукция",
+   "sub": "Птица",
+   "price": 0,
+   "unit": "кг",
+   "desc": "Тушки, замороженные",
+   "img": "https://ubeydamet33.vercel.app/photos/ptitsa.jpg",
+   "inStock": true
+  },
+  {
+   "id": "p-zhir",
+   "name": "Жир (брыжейка) солёный",
+   "category": "Мясная продукция",
+   "sub": "Другое",
+   "price": 300,
+   "unit": "кг",
+   "desc": "",
+   "img": "https://ubeydamet33.vercel.app/photos/zhir.jpg",
+   "inStock": true
+  },
+  {
+   "id": "p-galn",
+   "name": "Галнаш",
+   "category": "Домашние заготовки",
+   "sub": "Другое",
+   "price": 0,
+   "unit": "шт",
+   "desc": "Замороженный, в пакетах",
+   "img": "https://ubeydamet33.vercel.app/photos/galnash.jpg",
+   "inStock": true
+  },
+  {
+   "id": "p-kefir",
+   "name": "Кефир / айран домашний",
+   "category": "Молочная продукция",
+   "sub": "Другое",
+   "price": 600,
+   "unit": "шт",
+   "desc": "Стеклянная бутылка",
+   "img": "https://ubeydamet33.vercel.app/photos/kefir.jpg",
+   "inStock": true
+  },
+  {
+   "id": "p-smet",
+   "name": "Сметана домашняя",
+   "category": "Молочная продукция",
+   "sub": "Другое",
+   "price": 300,
+   "unit": "шт",
+   "desc": "",
+   "img": "https://ubeydamet33.vercel.app/photos/smetana.jpg",
+   "inStock": true
+  }
+ ],
+ "patches": [
+  {
+   "key": "p-syr:price1",
+   "id": "p-syr",
+   "set": {
+    "price": 1200
+   }
   }
  ]
 }
