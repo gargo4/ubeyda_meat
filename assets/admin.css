@@ -41,3 +41,5 @@
 html,body,button,a,input,textarea,select{touch-action:manipulation}
 input,textarea,select{font-size:16px}
 body{padding-top:env(safe-area-inset-top,0px)}
+
+.gate-logo{display:block;width:140px;height:140px;border-radius:28px;margin:8px auto 18px;box-shadow:0 12px 30px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.12)}
