@@ -11,9 +11,14 @@
 
   // ---- шапка ----
   $('shopName').textContent = SHOP.name || 'Магазин';
+  var waHref = 'https://wa.me/' + SHOP.whatsapp;
+  $('topWa').href = waHref; $('cWa').href = waHref;
   document.title = (SHOP.name || 'Магазин') + ' — заказ';
-  $('shopTag').textContent = SHOP.tagline || '';
-  if (SHOP.phone) { var t = $('shopTel'); t.textContent = SHOP.phone; t.href = 'tel:' + SHOP.phone.replace(/[^+\d]/g, ''); t.hidden = false; }
+  $('burger').addEventListener('click', function () { var o = document.body.classList.toggle('menu-open'); this.setAttribute('aria-expanded', o); });
+  $('menu').addEventListener('click', function (e) { if (e.target.closest('a')) { document.body.classList.remove('menu-open'); $('burger').setAttribute('aria-expanded', false); } });
+  if (SHOP.phone) { var t = $('cTel'); t.textContent = SHOP.phone; t.href = 'tel:' + SHOP.phone.replace(/[^+\d]/g, ''); }
+  if (SHOP.address) { $('cAddr').textContent = SHOP.address; $('cAddrRow').hidden = false; }
+  if (SHOP.hours) { $('cHours').textContent = SHOP.hours; $('cHoursRow').hidden = false; }
   if (SHOP.about) $('aboutText').textContent = SHOP.about; else $('about').hidden = true;
   if (SHOP.delivery === false) { $('getField').hidden = true; }
 
@@ -31,7 +36,7 @@
         products.forEach(function (p) { byId[p.id] = p; });
         Object.keys(qty).forEach(function (id) { if (!byId[id] || byId[id].inStock === false) delete qty[id]; });
         if (cat !== 'Все' && !products.some(function (p) { return p.category === cat; })) cat = 'Все';
-        drawTabs(); render(); update();
+        drawTabs(); drawTiles(); render(); update();
       })
       .catch(function () {
         if (!products.length) $('panel').innerHTML = '<p class="note">Не получилось загрузить товары. Проверьте интернет и обновите страницу.</p>';
@@ -46,6 +51,22 @@
     Object.keys(has).forEach(function (c) { out.push(c); });
     return out;
   }
+  function drawTiles() {
+    var secs = (SHOP.sections || []).map(function (s) { return s.name; });
+    categories().forEach(function (c) { if (secs.indexOf(c) < 0) secs.push(c); });
+    var count = {}; products.forEach(function (p) { count[p.category] = (count[p.category] || 0) + 1; });
+    $('sections').hidden = !products.length;
+    $('sections').innerHTML = secs.filter(function (n) { return count[n]; }).map(function (n) {
+      var pic = ''; products.some(function (p) { if (p.category === n && p.img) { pic = p.img; return true; } });
+      return '<button type="button" class="tile" data-c="' + esc(n) + '">' + (pic ? '<img src="' + esc(pic) + '" alt="" loading="lazy">' : '') + '<span class="tile-t">' + esc(n) + '</span><span class="tile-n">' + count[n] + '</span></button>';
+    }).join('');
+  }
+  $('sections').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-c]'); if (!b) return;
+    cat = b.dataset.c; subCat = 'Все'; drawTabs(); render();
+    $('catalogTitle').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
   function subsOf(c) {
     var has = {}, out = [];
     products.forEach(function (p) { if (p.category === c && p.sub) has[p.sub] = 1; });

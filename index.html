@@ -18,13 +18,27 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<header class="hero">
-  <div class="hero-in">
-    <h1 id="shopName">Домашние продукты</h1>
-    <p id="shopTag"></p>
-    <a class="hero-tel" id="shopTel" href="#" hidden></a>
+<header class="top" id="top">
+  <div class="top-in">
+    <a class="brand" href="#top" aria-label="Iубайд, на главную">
+      <img src="/icons/icon-192.png" alt="" width="40" height="40">
+      <span id="shopName">Iубайд</span>
+    </a>
+    <nav class="menu" id="menu" aria-label="Главное меню">
+      <a href="#top">Главная</a>
+      <a href="#about">О нас</a>
+      <a href="#catalog">Товары</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="top-wa" id="topWa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+    <button type="button" class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>
+
+<section class="banner">
+  <img src="/icons/banner-3x2.jpg" alt="Iубайд, мясо сушёное" width="1800" height="1200">
+</section>
+
 
 <main class="wrap">
   <section class="about" id="about" aria-labelledby="aboutTitle">
@@ -33,6 +47,9 @@
     <a class="about-go" href="#catalog">Перейти в каталог</a>
   </section>
 
+  <section class="tiles" id="sections" aria-label="Разделы"></section>
+
+  <h2 class="sec-title" id="catalogTitle">Товары</h2>
   <div class="tools" id="catalog">
     <input type="search" id="q" placeholder="Найти товар" aria-label="Поиск по товарам" autocomplete="off">
   </div>
@@ -82,6 +99,16 @@
 
     <a id="send" class="send off" target="_blank" rel="noopener" aria-disabled="true">Отправить в WhatsApp</a>
     <p class="hint">Заказ откроется в WhatsApp готовым сообщением, останется нажать «Отправить».</p>
+  </section>
+
+  <section class="block contacts" id="contacts">
+    <h2>Контакты</h2>
+    <ul class="clist">
+      <li><span>Телефон</span><a id="cTel" href="#"></a></li>
+      <li><span>WhatsApp</span><a id="cWa" href="#" target="_blank" rel="noopener">Написать нам</a></li>
+      <li id="cAddrRow" hidden><span>Адрес</span><b id="cAddr"></b></li>
+      <li id="cHoursRow" hidden><span>Часы работы</span><b id="cHours"></b></li>
+    </ul>
   </section>
 
   <footer class="foot">
