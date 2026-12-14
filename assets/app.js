@@ -89,7 +89,7 @@
     var n = qty[p.id] || 0;
     return '<article class="card' + (n ? ' sel' : '') + (p.inStock === false ? ' out' : '') + '" style="--i:' + Math.min(i, 12) + '" data-card="' + esc(p.id) + '">' +
       '<div class="pic">' + (p.img ? '<img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy">' : 'Нет фото') + '</div>' +
-      '<div class="cb"><span class="cat">' + esc(p.sub ? p.category + ' · ' + p.sub : p.category) + '</span><h3>' + esc(p.name) + '</h3>' +
+      '<div class="cb"><span class="cat">' + esc(p.sub || p.category) + '</span><h3>' + esc(p.name) + '</h3>' +
       (p.desc ? '<p>' + esc(p.desc) + '</p>' : '<p></p>') +
       '<div class="row"><span class="price">' + fmt(p.price) + ' <small>/ ' + esc(p.unit) + '</small></span><span class="ctl">' + ctl(p) + '</span></div></div></article>';
   }

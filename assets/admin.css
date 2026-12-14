@@ -1,11 +1,11 @@
 .adm .wrap{max-width:760px;padding-bottom:60px}
-.gate{margin-top:12vh;padding:26px 20px;background:var(--surface);border:1px solid var(--line);border-radius:22px}
+.gate{margin-top:12vh;padding:26px 20px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
 .gate h1,.top h1{margin:0 0 6px;font-size:26px;letter-spacing:-.02em}
 .gate p{margin:0 0 18px;color:var(--muted)}
 .err{margin:0 0 14px;padding:10px 12px;border-radius:10px;background:rgba(229,64,47,.14);border:1px solid rgba(229,64,47,.5);color:#ffb4aa;font-size:14px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 18px;flex-wrap:wrap}
 .top-btns{display:flex;gap:8px}
-.ghost{display:inline-flex;align-items:center;padding:10px 16px;border-radius:12px;border:1px solid var(--line2);background:var(--neutral);color:var(--text);text-decoration:none;font-weight:500;font-size:14px}
+.ghost{display:inline-flex;align-items:center;padding:10px 16px;border-radius:10px;border:1px solid var(--line2);background:var(--neutral);color:var(--text);text-decoration:none;font-weight:500;font-size:14px}
 .ghost:active{transform:scale(.97)}
 .alist{margin-top:16px;display:flex;flex-direction:column;gap:10px}
 .arow{display:flex;gap:12px;align-items:center;padding:10px;background:var(--surface);border:1px solid var(--line);border-radius:16px}

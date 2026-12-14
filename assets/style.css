@@ -2,10 +2,10 @@
   --bg:#161615;--surface:#1e1e1c;--surface2:#262624;
   --line:rgba(236,236,230,.09);--line2:rgba(236,236,230,.17);
   --text:#f2f2ed;--muted:#9d9d96;
-  --green:#2b9f5b;--green-hi:#3fbd71;--green-deep:#176b3b;--green-soft:rgba(43,159,91,.14);
-  --btn:linear-gradient(180deg,#4ccd7f 0%,#2fa860 48%,#1f8a4b 100%);
-  --btn-lit:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.18),0 6px 16px rgba(31,138,75,.35);
-  --neutral:linear-gradient(180deg,#303030 0%,#232322 100%);
+  --green:#0b7a35;--green-hi:#2fae60;--green-deep:#015c24;--green-soft:rgba(11,122,53,.16);
+  --btn:#0b7a35;
+  --btn-lit:none;
+  --neutral:#242422;
   --ease:cubic-bezier(.22,.7,.2,1);
   --font:'Geologica','Onest',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
 }
@@ -104,3 +104,31 @@ button{cursor:pointer}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media(max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:10px}.cb{padding:11px 11px 13px}.cb h3{font-size:15px}.cb p{display:none}.row{flex-direction:column;align-items:stretch;gap:8px}.add{width:100%}.step{justify-content:space-between}.step button{width:44px}.price{font-size:15.5px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== спокойный вид: плоские кнопки, ровные карточки ===== */
+.hero{min-height:0;border-radius:0 0 20px 20px;background:linear-gradient(180deg,#0d3b1e 0%,#161615 100%)}
+@media(min-width:1120px){.hero{border-radius:20px}}
+.hero::after{display:none}
+.hero-in{padding:26px 16px 22px}
+.hero h1{font-size:clamp(26px,6.5vw,40px);max-width:none;animation:none}
+.hero p{animation:none;font-size:14.5px;margin-top:8px}
+.hero-tel{animation:none;border-radius:10px;margin-top:12px;padding:8px 14px;font-size:14px}
+.tools input{border-radius:12px}
+.tab{border-radius:10px;padding:9px 14px;font-size:14px;background:var(--surface);border-color:var(--line2)}
+.tab.on{background:var(--btn);border-color:var(--green-deep);box-shadow:none;color:#fff}
+.tab.sm{padding:6px 12px;font-size:13px}
+.card{border-radius:14px;animation:none;transition:border-color .2s}
+.card:hover{transform:none;border-color:var(--line2)}
+.card.sel{border-color:var(--green);background:var(--surface)}
+.card:hover .pic img{transform:none}
+.cat{text-transform:none;letter-spacing:0;font-size:12.5px;color:var(--muted)}
+.cb h3{font-size:16px}
+.price{font-size:16px}
+.add,.send,.bar button,.seg button.on{border-radius:10px;box-shadow:none;background:var(--btn);border:1px solid var(--green-deep)}
+.add:hover,.send:hover{filter:none;background:#0e8a3d}
+.step{border-radius:10px;border-color:var(--green);background:transparent}
+.seg button{border-radius:10px;background:var(--surface2)}
+.seg button.on{color:#fff}
+.block{border-radius:16px}
+.field input,.field textarea{border-radius:10px}
+.bar{border-radius:14px}
