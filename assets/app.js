@@ -42,18 +42,29 @@
   function loadCart() { try { qty = JSON.parse(localStorage.getItem('shop_cart') || '{}') || {}; } catch (e) { qty = {}; } }
 
   // ---- загрузка товаров ----
-  function load() {
+  function fetchProducts(tries) {
     return fetch('api/products', { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-      .then(function (d) {
-        products = (d.products || []).filter(function (p) { return p && p.id && p.name; });
-        byId = {};
-        products.forEach(function (p) { byId[p.id] = p; });
-        Object.keys(qty).forEach(function (id) { if (!byId[id] || byId[id].inStock === false) delete qty[id]; });
-        if (cat !== 'Все' && !products.some(function (p) { return p.category === cat; })) cat = 'Все';
-        drawTabs(); drawTiles(); render(); update();
-      })
+      .catch(function (e) {
+        if (tries <= 1) throw e;
+        return new Promise(function (ok) { setTimeout(ok, 1200); }).then(function () { return fetchProducts(tries - 1); });
+      });
+  }
+  function apply(d) {
+    products = (d.products || []).filter(function (p) { return p && p.id && p.name; });
+    byId = {};
+    products.forEach(function (p) { byId[p.id] = p; });
+    Object.keys(qty).forEach(function (id) { if (!byId[id] || byId[id].inStock === false) delete qty[id]; });
+    if (cat !== 'Все' && !products.some(function (p) { return p.category === cat; })) cat = 'Все';
+    drawTabs(); drawTiles(); render(); update();
+  }
+  function load() {
+    return fetchProducts(4)
+      .then(function (d) { try { localStorage.setItem('shop_products', JSON.stringify(d)); } catch (e) {} apply(d); })
       .catch(function () {
+        var cached = null;
+        try { cached = JSON.parse(localStorage.getItem('shop_products') || 'null'); } catch (e) {}
+        if (cached && !products.length) return apply(cached);
         if (!products.length) $('panel').innerHTML = '<p class="note">Не получилось загрузить товары. Проверьте интернет и обновите страницу.</p>';
       });
   }
