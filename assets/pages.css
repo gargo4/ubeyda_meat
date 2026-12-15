@@ -37,3 +37,9 @@ body.sheet-open{overflow:hidden}
 .cinfo span,.cinfo .muted{color:var(--muted)}
 .block.contacts{display:none}
 @media(prefers-reduced-motion:reduce){.sheet-in,.sheet-bg{transition:none}}
+
+.cinfo .shop{align-items:center}
+.cinfo .shop>div{border:0;padding:0;display:flex;flex-direction:column;gap:2px;min-width:0}
+.cinfo .shop span{font-size:12px}
+.cinfo .shop i{font-style:normal;font-size:13px;color:var(--muted)}
+.shop-go{flex:none;padding:8px 14px;border-radius:12px;background:var(--gold,#d8b66a);color:#1b1b1b;font-weight:600;font-size:14px;text-decoration:none}

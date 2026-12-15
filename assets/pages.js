@@ -15,7 +15,11 @@
       '<div class="cc-acts"><a class="cc-call" href="tel:' + esc(tel) + '">Позвонить</a><a class="cc-wa" href="https://wa.me/' + esc(c.whatsapp) + '" target="_blank" rel="noopener">WhatsApp</a></div></div>';
   }).join('');
   var info = [];
-  if (S.address) info.push('<div><span>Адрес</span><b>' + esc(S.address) + '</b></div>');
+  (S.shops || []).forEach(function (m) {
+    info.push('<div class="shop"><div><span>' + esc(m.name) + '</span><b>' + esc(m.address) + '</b>' + (m.note ? '<i>' + esc(m.note) + '</i>' : '') + '</div>' +
+      '<a class="shop-go" href="https://yandex.ru/maps/?text=' + encodeURIComponent(m.map || m.address) + '" target="_blank" rel="noopener">Маршрут</a></div>');
+  });
+  if (S.address && !(S.shops || []).length) info.push('<div><span>Адрес</span><b>' + esc(S.address) + '</b></div>');
   if (S.hours) info.push('<div><span>Часы работы</span><b>' + esc(S.hours) + '</b></div>');
   if (!info.length) info.push('<p class="muted">Адреса магазинов и часы работы скоро появятся здесь.</p>');
   $('cInfo').innerHTML = info.join('');
