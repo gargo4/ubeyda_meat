@@ -185,7 +185,7 @@
   function cartClick(e) {
     var b = e.target.closest('button[data-c]'); if (!b) return;
     var id = b.dataset.id, a = b.dataset.c;
-    if (a === 'rm') { var el = b.closest('[data-row]'); if (el) { el.classList.add('out'); setTimeout(function () { setQty(id, 0); }, 180); } else setQty(id, 0); }
+    if (a === 'rm') setQty(id, 0);
     else bump(id, a === 'inc' ? 1 : -1);
   }
   if ($('cartList')) $('cartList').addEventListener('click', cartClick);
@@ -247,6 +247,29 @@
   });
   ['name', 'addr', 'note'].forEach(function (id) { $(id).addEventListener('input', update); });
 
+
+  // Плавное обновление списков: новые элементы появляются, удалённые сворачиваются
+  function reconcile(box, items, html) {
+    var old = {};
+    [].slice.call(box.children).forEach(function (el) { if (el.dataset.row && !el.classList.contains('out')) old[el.dataset.row] = el; });
+    var keep = {};
+    items.forEach(function (p) {
+      var h = html(p), el = old[p.id];
+      keep[p.id] = 1;
+      if (el) { if (el._h !== h) { var t = document.createElement('div'); t.innerHTML = h; var n = t.firstElementChild; n._h = h; box.replaceChild(n, el); } }
+      else { var t2 = document.createElement('div'); t2.innerHTML = h; var n2 = t2.firstElementChild; n2._h = h; n2.classList.add('in'); box.appendChild(n2); }
+    });
+    Object.keys(old).forEach(function (id) { if (!keep[id]) collapse(old[id]); });
+  }
+  function collapse(el) {
+    if (el.classList.contains('out')) return;
+    var r = el.getBoundingClientRect();
+    el.style.width = r.width + 'px'; el.style.height = r.height + 'px';
+    void el.offsetWidth;
+    el.classList.add('out');
+    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 320);
+  }
+
   function items() { return Object.keys(qty).map(function (id) { return byId[id]; }).filter(Boolean); }
   function lineSum(p) { return Math.round(p.price * qty[p.id] * 100) / 100; }
 
@@ -281,16 +304,16 @@
       var mc = $('menuCart'); mc.hidden = !ok; mc.textContent = m.items.length;
       var tc = $('tabCart'); if (tc) { tc.hidden = !ok; tc.textContent = m.items.length; tc.classList.remove('bump'); void tc.offsetWidth; tc.classList.add('bump'); }
       var pic = function (p) { return p.img ? '<img src="' + esc(p.img) + '" alt="" loading="lazy">' : '<span class="noimg"></span>'; };
-      $('cartList').innerHTML = m.items.map(function (p) {
+      reconcile($('cartList'), m.items, function (p) {
         return '<li data-row="' + esc(p.id) + '"><div class="ci">' + pic(p) + '</div>' +
           '<div class="cn"><b>' + esc(p.name) + '</b><small>' + (p.price > 0 ? fmt(p.price) + ' / ' + esc(p.unit) : 'Цена по запросу') + '</small>' +
           '<div class="cs"><button type="button" data-c="dec" data-id="' + esc(p.id) + '" aria-label="Меньше">−</button><span>' + num(qty[p.id]) + ' ' + esc(p.unit) + '</span><button type="button" data-c="inc" data-id="' + esc(p.id) + '" aria-label="Больше">+</button></div></div>' +
           '<div class="cr"><button type="button" class="x" data-c="rm" data-id="' + esc(p.id) + '" aria-label="Убрать ' + esc(p.name) + '">×</button><span>' + (p.price > 0 ? fmt(lineSum(p)) : '') + '</span></div></li>';
-      }).join('');
-      $('barThumbs').innerHTML = m.items.map(function (p) {
+      });
+      reconcile($('barThumbs'), m.items, function (p) {
         return '<div class="bt" data-row="' + esc(p.id) + '" title="' + esc(p.name) + '">' + pic(p) +
           '<button type="button" class="x" data-c="rm" data-id="' + esc(p.id) + '" aria-label="Убрать ' + esc(p.name) + '">×</button></div>';
-      }).join('');
+      });
     }
     $('lines').innerHTML = m.items.map(function (p) {
       return '<li><span>' + esc(p.name) + ' · ' + num(qty[p.id]) + ' ' + esc(p.unit) + '</span><span>' + (p.price > 0 ? fmt(lineSum(p)) : 'по запросу') + '</span></li>';

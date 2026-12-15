@@ -340,6 +340,61 @@
    "desc": "Банка",
    "img": "https://1ubeydameat.vercel.app/photos/maslo-topl.jpg",
    "inStock": true
+  },
+  {
+   "id": "p4-dulh",
+   "name": "Жижиг-дулх",
+   "category": "Мясная продукция",
+   "sub": "Колбасы",
+   "price": 0,
+   "unit": "кг",
+   "desc": "Колбаса из потрохов, кольцами",
+   "img": "https://1ubeydameat.vercel.app/photos/dulh.jpg",
+   "inStock": true
+  },
+  {
+   "id": "p4-yazyk",
+   "name": "Язык сушёный",
+   "category": "Мясная продукция",
+   "sub": "Сушёное мясо",
+   "price": 0,
+   "unit": "шт",
+   "desc": "",
+   "img": "https://1ubeydameat.vercel.app/photos/yazyk.jpg",
+   "inStock": true
+  },
+  {
+   "id": "p4-gus",
+   "name": "Гусь, утка сушёные",
+   "category": "Мясная продукция",
+   "sub": "Птица",
+   "price": 0,
+   "unit": "кг",
+   "desc": "Тушки",
+   "img": "https://1ubeydameat.vercel.app/photos/gus-sush.jpg",
+   "inStock": true
+  },
+  {
+   "id": "p4-syrt",
+   "name": "Сыр тёртый",
+   "category": "Молочная продукция",
+   "sub": "Сыры",
+   "price": 0,
+   "unit": "шт",
+   "desc": "Замороженный, в контейнерах",
+   "img": "https://1ubeydameat.vercel.app/photos/syr-tert.jpg",
+   "inStock": true
+  },
+  {
+   "id": "p4-kuk",
+   "name": "Мука кукурузная",
+   "category": "Бакалея",
+   "sub": "Мука",
+   "price": 0,
+   "unit": "шт",
+   "desc": "В пакетах",
+   "img": "https://1ubeydameat.vercel.app/photos/muka-kuk.jpg",
+   "inStock": true
   }
  ],
  "patches": [

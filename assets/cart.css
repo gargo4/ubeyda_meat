@@ -33,3 +33,18 @@
 .m-cart b[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){.bt,.cart li{animation:none}}
 .bar .bt .x{padding:0;width:22px;height:22px;font-size:15px;font-weight:400;border:0;border-radius:50%;background:#3a3b36;box-shadow:0 0 0 2px #1b1c19,0 2px 6px rgba(0,0,0,.4)}
+
+/* плавность: появление/удаление миниатюр и строк корзины, выезд нижней панели */
+.bt,.cart li{animation:none}
+.bt.in,.cart li.in{animation:pop .32s cubic-bezier(.22,.7,.2,1) both}
+.bt{transition:width .3s cubic-bezier(.4,0,.2,1),margin .3s,opacity .22s,transform .3s cubic-bezier(.4,0,.2,1)}
+.bt.out{width:0!important;margin-right:-8px;opacity:0;transform:scale(.5)}
+.cart li{transition:height .3s cubic-bezier(.4,0,.2,1),padding .3s,margin .3s,opacity .22s,transform .3s;overflow:hidden}
+.cart li.out{height:0!important;padding-top:0;padding-bottom:0;margin-bottom:-10px;opacity:0;transform:translateX(30px);border-width:0}
+.bar.bar[hidden]{display:flex;opacity:0;transform:translateY(120%);pointer-events:none;visibility:hidden;
+  transition:opacity .25s ease,transform .35s cubic-bezier(.4,0,.2,1),visibility 0s .35s}
+.bar.bar{transition:opacity .3s ease,transform .4s cubic-bezier(.22,.7,.2,1),visibility 0s}
+#orderForm,.cart-empty{animation:fadein .3s ease both}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card .ctl>*{animation:fadein .22s ease both}
+@media(prefers-reduced-motion:reduce){.bt,.cart li,.bar.bar{transition:none}.bt.in,.cart li.in{animation:none}}
