@@ -5,7 +5,7 @@
   // О нас
   $('storyIntro').textContent = S.storyIntro || S.about || '';
   var st = S.story || [];
-  $('storyList').innerHTML = st.map(function (x) { return '<li><b>' + esc(x.year) + '</b><p>' + esc(x.text) + '</p></li>'; }).join('');
+  $('storyList').innerHTML = st.map(function (x) { return '<li><div><b>' + esc(x.year) + '</b><p>' + esc(x.text) + '</p></div>' + (x.img ? '<img src="' + esc(x.img) + '" alt="" loading="lazy">' : '') + '</li>'; }).join('');
   $('storyList').hidden = !st.length;
   // Контакты
   var cs = (S.contacts && S.contacts.length) ? S.contacts : [{ label: S.name, whatsapp: S.whatsapp, phone: '+' + S.whatsapp }];

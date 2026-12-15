@@ -43,3 +43,9 @@ body.sheet-open{overflow:hidden}
 .cinfo .shop span{font-size:12px}
 .cinfo .shop i{font-style:normal;font-size:13px;color:var(--muted)}
 .shop-go{flex:none;padding:8px 14px;border-radius:12px;background:var(--gold,#d8b66a);color:#1b1b1b;font-weight:600;font-size:14px;text-decoration:none}
+
+.story li{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.story li>div{flex:1;min-width:0}
+.story li::before{top:50%;margin-top:-5px}
+.story p{font-size:14px;line-height:1.45;margin-top:2px}
+.story img{flex:none;width:64px;height:64px;border-radius:14px;object-fit:cover;border:1px solid rgba(230,201,138,.35)}
