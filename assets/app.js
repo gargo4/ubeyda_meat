@@ -68,7 +68,8 @@
         try { cached = JSON.parse(localStorage.getItem('shop_products') || 'null'); } catch (e) {}
         if (cached && !products.length) return apply(cached);
         if (!products.length) $('panel').innerHTML = '<p class="note">Не получилось загрузить товары. Проверьте интернет и обновите страницу.</p>';
-      });
+      })
+      .then(function () { if (window.hideSplash) window.hideSplash(); });
   }
 
   // Разделы в порядке из config.js (только те, где есть товары), затем неизвестные
