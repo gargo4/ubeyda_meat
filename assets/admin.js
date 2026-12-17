@@ -85,7 +85,7 @@
     fillSubs($('fCat').value, curSub);
   }
   $('fCat').addEventListener('change', function () { fillSubs(this.value, ''); });
-  function setPrev(url) { $('prev').innerHTML = url ? '<img src="' + esc(url) + '" alt="">' : 'Нет фото'; }
+  function setPrev(url) { $('prev').innerHTML = url ? '<img src="' + esc(url) + '" alt="">' : 'Нет фото'; $('recrop').hidden = !url; }
 
   function openForm(p) {
     editing = p || null; photoUrl = p ? p.img || '' : ''; cats(p ? p.category : '', p ? p.sub : '');
@@ -118,15 +118,25 @@
       img.src = u;
     });
   }
+  function upload(src, revoke) {
+    return window.cropImage(src).then(function (blob) {
+      if (revoke) URL.revokeObjectURL(src);
+      if (!blob) return;
+      show($('formErr'), ''); $('prev').textContent = 'Загрузка…'; $('save').disabled = true;
+      return api('/api/upload', { method: 'POST', headers: { 'Content-Type': 'image/jpeg' }, body: blob })
+        .then(function (d) { photoUrl = d.url; setPrev(photoUrl); })
+        .catch(function () { setPrev(photoUrl); show($('formErr'), 'Фото не загрузилось. Попробуйте другое или повторите.'); })
+        .then(function () { $('save').disabled = false; });
+    }, function () {
+      if (revoke) URL.revokeObjectURL(src);
+      show($('formErr'), 'Не получилось открыть фото. Попробуйте другое.');
+    });
+  }
   $('file').addEventListener('change', function () {
-    var f = this.files && this.files[0]; if (!f) return;
-    show($('formErr'), ''); $('prev').textContent = 'Загрузка…'; $('save').disabled = true;
-    compress(f).then(function (blob) {
-      return api('/api/upload', { method: 'POST', headers: { 'Content-Type': 'image/jpeg' }, body: blob });
-    }).then(function (d) { photoUrl = d.url; setPrev(photoUrl); })
-      .catch(function () { setPrev(photoUrl); show($('formErr'), 'Фото не загрузилось. Попробуйте другое или повторите.'); })
-      .then(function () { $('save').disabled = false; });
+    var f = this.files && this.files[0]; this.value = ''; if (!f) return;
+    upload(URL.createObjectURL(f), true);
   });
+  $('recrop').addEventListener('click', function () { if (photoUrl) upload(photoUrl, false); });
 
   $('save').addEventListener('click', function () {
     var name = $('fName').value.trim(), price = parseFloat($('fPrice').value);
